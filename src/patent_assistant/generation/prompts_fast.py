@@ -36,7 +36,7 @@ Create a concise memo with these sections:
 
 ## 3. PRIOR ART ANALYSIS
 [For each reference:]
-**{patent_id}:** [What it teaches] → [How we differ] → [Why difference matters]
+**[Patent ID]:** [What it teaches] → [How we differ] → [Why difference matters]
 
 [If no prior art: "No prior art provided. Recommend search before filing."]
 

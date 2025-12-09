@@ -1,29 +1,34 @@
 # Patent Partners Assistant - Makefile
 # Team 4 Capstone Project
 
-.PHONY: help setup install api ui test test-all clean lint format start
+.PHONY: help setup install api ui test test-all clean lint format start index-bm25 index-vector index-all
 
 # Default target
 help:
 	@echo "Patent Partners Assistant - Available Commands:"
 	@echo ""
 	@echo "Setup & Installation:"
-	@echo "  setup     - Initialize project and create directories"
-	@echo "  install   - Install dependencies from requirements.txt"
+	@echo "  setup        - Initialize project and create directories"
+	@echo "  install      - Install dependencies from requirements.txt"
 	@echo ""
 	@echo "Development:"
-	@echo "  api       - Start FastAPI server"
-	@echo "  ui        - Launch Streamlit UI"
-	@echo "  start     - Start both API and UI servers"
+	@echo "  api          - Start FastAPI server"
+	@echo "  ui           - Launch Streamlit UI"
+	@echo "  start        - Start both API and UI servers"
+	@echo ""
+	@echo "Search Indexes:"
+	@echo "  index-bm25   - Build BM25 keyword search index"
+	@echo "  index-vector - Build vector semantic search index"
+	@echo "  index-all    - Build both search indexes"
 	@echo ""
 	@echo "Testing:"
-	@echo "  test      - Run comprehensive system tests"
-	@echo "  test-all  - Run all tests (unit + system)"
+	@echo "  test         - Run comprehensive system tests"
+	@echo "  test-all     - Run all tests (unit + system)"
 	@echo ""
 	@echo "Code Quality:"
-	@echo "  lint      - Run linting checks"
-	@echo "  format    - Format code with black and isort"
-	@echo "  clean     - Clean up temporary files and cache"
+	@echo "  lint         - Run linting checks"
+	@echo "  format       - Format code with black and isort"
+	@echo "  clean        - Clean up temporary files and cache"
 
 # Setup project directories and environment
 setup:
@@ -157,6 +162,28 @@ quickstart: setup
 	@echo ""
 	@echo "6. Run tests:"
 	@echo "   make test"
+
+# Build BM25 keyword search index
+index-bm25:
+	@echo "🔍 Building BM25 search index..."
+	python scripts/build_indexes.py
+	@echo "✅ BM25 index built!"
+
+# Build vector semantic search index
+index-vector:
+	@echo "🔮 Building vector search index..."
+	@echo "This requires Ollama with nomic-embed-text model."
+	@echo ""
+	python scripts/build_vector_index.py
+	@echo "✅ Vector index built!"
+
+# Build all search indexes
+index-all: index-bm25 index-vector
+	@echo ""
+	@echo "✅ All search indexes built!"
+	@echo "Your RAG pipeline is now fully enabled with both:"
+	@echo "  - BM25 (keyword search)"
+	@echo "  - Vector (semantic search)"
 
 # Show system status
 status:

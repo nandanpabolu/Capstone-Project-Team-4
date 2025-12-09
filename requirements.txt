@@ -30,3 +30,4 @@ pytest
 pytest-asyncio
 black
 isort
+rank-bm25

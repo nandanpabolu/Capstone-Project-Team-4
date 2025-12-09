@@ -71,7 +71,7 @@ class GenerateRequest(BaseModel):
     """Request model for document generation."""
     
     invention_description: str = Field(..., description="Description of the invention", min_length=10)
-    context_chunks: Optional[List[Passage]] = Field(None, description="Context passages for generation")
+    context_chunks: Optional[List[Dict[str, Any]]] = Field(None, description="Context passages for RAG generation")
     include_citations: bool = Field(default=True, description="Include patent citations")
     max_tokens: int = Field(default=2048, description="Maximum tokens to generate", ge=100, le=4096)
     temperature: float = Field(default=0.7, description="Generation temperature", ge=0.0, le=2.0)
